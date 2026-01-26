@@ -48,8 +48,8 @@
       "conflict_shadows",
       "shapes"
     ],
-    "visible_layers": "ffffffff_ffffffff_ffffd57f_fffff7fe",
-    "zone_display_mode": 0
+    "visible_layers": "ffffffff_ffffffff_ffffdd7f_fffff7ff",
+    "zone_display_mode": 1
   },
   "git": {
     "repo_type": "",

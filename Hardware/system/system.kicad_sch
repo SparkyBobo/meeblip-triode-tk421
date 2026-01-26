@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "MeeBlip triode w/ TK-421, system (TRI-SYS)")
-		(date "2025-12-30")
-		(rev "1.0")
+		(date "2026-01-24")
+		(rev "1.1")
 		(company "Sparky Bobo Designs")
 		(comment 1 "This project is based upon the MeeBlip anode synthesizer: meeblip.com")
 		(comment 2 "Designed by: J. Grahame, et. all.")
