@@ -14,8 +14,11 @@
 ;Used:	-
 ;-----------------------------------------------------------------------------
 ADC_START:
-            out	    ADMUX, r18	        ; set multiplexer
-		    sbi	    ADCSRA, 6	        ; ADSC=1
+            ;out	ADMUX, r18	        ; set multiplexer
+		    ;sbi	ADCSRA, 6	        ; ADSC=1
+            sts     ADMUX, r18          ; set multiplexer
+            ldi     r17, (1<<ADSC)      ; ADSC=1 (ADC Start Conversion)
+            sts     ADCSRA, r17         ; ADSC=1
 		    ret
 
 ;-----------------------------------------------------------------------------
@@ -27,11 +30,17 @@ ADC_START:
 ;-----------------------------------------------------------------------------
 ADC_END:
 ADCE_LOOP:
-            sbis	ADCSRA, 4 	        ;\
+            ;sbis	ADCSRA, 4 	        ;\
+            lds     r16, ADCSRA
+            sbrc    r16, ADIF
 		    rjmp	ADCE_LOOP	        ;/ wait for ADIF==1
-		    sbi	    ADCSRA, 4 		    ; clear ADIF
-		    in	    r16, ADCL	        ;\
-		    in	    r17, ADCH	        ;/ r17:r16 = 000000Dd:dddddddd
+		    ;sbi	ADCSRA, 4 		    ; clear ADIF
+            sbr     r16, ADIF           ; clear ADIF
+            sts     ADCSRA, r16         ; ADSC=1
+		    ;in	    r16, ADCL	        ;\
+		    ;in	    r17, ADCH	        ;/ r17:r16 = 000000Dd:dddddddd
+            lds     r16, ADCL           ;\
+            lds     r17, ADCH           ;/ r17:r16 = 000000Dd:dddddddd
 		    lsr	    r17		            ;\
 		    ror	    r16		            ;/ r17:r16 = 0000000D:dddddddd
 		    lsr	    r17		            ;\
@@ -356,15 +365,18 @@ NLP_CONT:
 ;-----------------------------------------------------------------------------
 EEPROM_write:
 										; Wait for completion of previous write
-			sbic 	EECR,EEWE
+			;sbic 	EECR,EEWE
+			sbic 	EECR,EEPE
 			rjmp 	EEPROM_write
 			in		temp_SREG, SREG		; save SREG
 			cli							; disable interrupts during timed eeprom sequence
 			out 	EEARH, r18 
 			out 	EEARL, r17			; single byte offset from WRITE_OFFSET
 			out 	EEDR,  r16			; Write data (r16) to data register
-			sbi 	EECR,EEMWE			; Write logical one to EEMWE
-			sbi 	EECR,EEWE			; Start eeprom write by setting EEWE
+			;sbi 	EECR,EEMWE			; Write logical one to EEMWE
+            sbi     EECR,EEMPE          ; Write logical one to EEMWE
+			;sbi 	EECR,EEWE			; Start eeprom write by setting EEWE
+            sbi     EECR,EEPE           ; Start eeprom write by setting EEPE
 			out		SREG, temp_SREG		; restore SREG (restarts interrupts if enabled)
 			ret									
 
@@ -377,7 +389,8 @@ EEPROM_write:
 ;-----------------------------------------------------------------------------
 EEPROM_read:
 										
-			sbic 	EECR,EEWE			; Wait for completion of previous write
+			;sbic 	EECR,EEWE			; Wait for completion of previous write
+            sbic    EECR,EEPE           ; Wait for completion of previous write
 			rjmp 	EEPROM_read
 			in		temp_SREG, SREG		; save SREG
 			cli							; disable interrupts during timed eeprom sequence

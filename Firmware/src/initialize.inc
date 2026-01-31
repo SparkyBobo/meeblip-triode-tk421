@@ -10,10 +10,13 @@ RESET:
             cli				            ; disable interrupts
 
 ;JTAG Disable - Set JTD in MCSCSR
-            lds     r16, MCUCSR         ; Read MCUCSR
-            sbr     r16, 1 << JTD       ; Set jtag disable flag
-            out     MCUCSR, r16         ; Write MCUCSR
-            out     MCUCSR, r16         ; and again as per datasheet
+            ;lds    r16, MCUCSR         ; Read MCUCSR
+            ;sbr    r16, 1 << JTD       ; Set jtag disable flag
+            ;out    MCUCSR, r16         ; Write MCUCSR
+            ;out    MCUCSR, r16         ; and again as per datasheet
+            lds     r16, MCUCR          ; Read MCUCR
+            sbr     r16, 1 << 7         ; Set jtag disable flag
+            sts     MCUCR, r16          ; Write MCUCSR
 
 ;initialize stack:
   			ldi 	r16, low(RAMEND)
@@ -177,43 +180,59 @@ RESET:
 		    out	    DDRD, r16		    ;/ PD = oooooooi    all outputs except PD0 (MIDI-IN) 
 			ldi		r16, 0b00000000
 		    out	    PORTD, r16		    ;/ Disable pull-ups for Port D
+
 ; Turn Power/MIDI LED on at power up
-			
-			sbi	    PORTD, 1		    ; LED on
+			cbi	    PORTD, 1		    ; LED on
 
 ;initialize Timer0:
 			ldi     r16, 49             ;\  ; Set sample rate to 40.00 kHz
-			out     OCr0, r16           ;/ OCr0 = 49 gives 40000.00 Hz sample rate at 400 cycles per sample loop.
-            ldi     r16, 0x0A           ;\ clear timer on compare,
-            out     TCCr0, r16          ;/ set prescaler = CK/8
+			;out    OCr0, r16           ;/ OCr0 = 49 gives 40000.00 Hz sample rate at 400 cycles per sample loop.
+			out     OCR0A, r16          ;/ OCR0A = 49 gives 40000.00 Hz sample rate at 400 cycles per sample loop.
+            ;ldi    r16, 0x0A           ;\ clear timer on compare,
+            ;out    TCCr0, r16          ;/ set prescaler = CK/8
+            ldi     r16, 0x02           ;\ clear timer on compare,
+            out     TCCR0A, r16         ;\ clear timer on compare,
+            out     TCCR0B, r16         ;/ set prescaler = CK/8
 
 ;initialize Timer1:
 		    ldi	    r16, 0x04    		;\ prescaler = CK/256
-		    out	    TCCr1B, r16		    ;/ (clock = 32µs)
+		    ;out	TCR1B, r16		    ;/ (clock = 32s)
+		    sts	    TCCR1B, r16		    ;/ (clock = 32s)
 
 ;Timer2 PWM controlling cutoff
             ldi     r16, 25              ; Set filter cutoff to minimum value 
-            out     OCr2, r16			; load output compare register 
-			ldi		r16, 0b01100001		; Phase correct PWM, no prescaler
-		    out	    TCCr2, r16			; start PWM
+            ;out    OCr2, r16			; load output compare register 
+            sts	    OCR2A, r16			; load output compare register
+			;ldi	r16, 0b01100001		; Phase correct PWM, no prescaler
+		    ;out	TCCR2, r16			; start PWM
+            ldi     r16, 0b10000001     ; Phase correct PWM
+            sts     TCCR2A, r16         ; start PWM
+            ldi     r16, 0b00000001     ; no prescaler
+            sts     TCCR2B, r16         ; start PWM
 
 ;initialize UART:
 		    ldi	    r16, high((cpu_frequency / (baud_rate * 16)) - 1)
-		    out	    UBRRH, r16
+		    ;out	UBRRH, r16
+            sts     UBRR0H, r16
     		ldi	    r16, low((cpu_frequency / (baud_rate * 16)) - 1)
-            out     UBRRL, r16
+            ;out    UBRRL, r16
+            sts     UBRR0L, r16
 
 ; enable receiver and receiver interrupt
-    		ldi	    r16, (1<<RXCIE)|(1<<RXEN)   ;\
-		    out	    UCR, r16		            ;/ RXCIE=1, RXEN=1
+    		;ldi	r16, (1<<RXCIE)|(1<<RXEN)   ;\
+		    ;out	UCR, r16		        ;/ RXCIE=1, RXEN=1
+            ldi     r16, (1<<RXCIE0)|(1<<RXEN0)   ;\
+            sts     UCSR0B, r16         ;/ RXCIE=1, RXEN=1
 
 ;initialize ADC:
 		    ldi	    r16, 0x86    		;\
-		    out	    ADCSRA, r16		    ;/ ADEN=1, clk = 125 kHz
+		    ;out	ADCSRA, r16		    ;/ ADEN=1, clk = 125 kHz
+            sts     ADCSRA, r16         ;/ ADEN=1, clk = 125 kHz
 
 ;initialize interrupts:
 		    ldi	    r16, 0x02    		;\
-		    out	    TIMSK, r16		    ;/ OCIE0=1
+		    ;out	TIMSK, r16		    ;/ OCIE0=1
+            sts     TIMSK0, r16         ;/ OCIE0A=1
 
     		sei				            ; Interrupt Enable
 
@@ -234,8 +253,10 @@ LOAD_MIDI_CHANNEL:
 			sts		SETMIDICHANNEL, r16
 
 ;initialize the keyboard scan time 
-		    in		r16, TCNT1L		        ;\
-		    in		r17, TCNT1H		        ;/ r17:r16 = TCNT1 = t
+		    ;in		r16, TCNT1L		        ;\
+		    ;in		r17, TCNT1H		        ;/ r17:r16 = TCNT1 = t
+            lds		r16, TCNT1L             ;\
+            lds		r17, TCNT1H             ;/ r17:r16 = TCNT1 = t
 		    sts		TPREV_KBD_L, r16
 		    sts		TPREV_KBD_H, r17
 

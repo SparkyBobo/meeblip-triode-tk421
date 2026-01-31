@@ -9,8 +9,10 @@
 ;---------------------
 ;begin:
 
-		    in	    r16, TCNT1L		    ;\
-		    in	    r17, TCNT1H		    ;/ r17:r16 = t
+		    ;in	    r16, TCNT1L		    ;\
+		    ;in	    r17, TCNT1H		    ;/ r17:r16 = t
+            lds     r16, TCNT1L         ;\
+            lds     r17, TCNT1H         ;/ r17:r16 = t
 		    lds	    r18, TPREV_KBD_L	;\
 		    lds	    r19, TPREV_KBD_H	;/ r19:r18 = t0
 		    sub	    r16, r18			;\
@@ -179,13 +181,13 @@ control_exit:
 
 			; figure out if LED should be on or off. 
 			sbrs	r18, 1
-			cbi		PORTD, 1			; LED off if bit 1 in r18 is zero
+			sbi		PORTD, 1			; LED off if bit 1 in r18 is zero
 			sbrc	r18, 1
-			sbi		PORTD, 1			; LED on if bit 1 is one
+			cbi		PORTD, 1			; LED on if bit 1 is one
 
 			rjmp	MLP_LED_END
 hit_zero:	
-			sbi	    PORTD, 1		    ; LED on
+			cbi	    PORTD, 1		    ; LED on
 			ldi		r16, 0
 			sts		BUTTON_STATUS, r16	; Turn off button
 

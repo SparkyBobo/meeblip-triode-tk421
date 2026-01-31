@@ -124,4 +124,5 @@ mlp_output_cutoff:
 			ldi		r31, high( TAB_VCF)	;/ Z = &Tab
 
 			rcall	TAB_BYTE		; r16 = 1.. 255
-			out     OCr2, r16		; load Cutoff value into PWM counter
+			;out    OCr2, r16		; load Cutoff value into PWM counter
+			sts     OCR2A, r16		; load Cutoff value into PWM counter

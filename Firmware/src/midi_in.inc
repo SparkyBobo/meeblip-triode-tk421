@@ -16,8 +16,11 @@ UART_RXC:
 		    push	r16			        ;/ push SREG
 			push	r17 
 
-		    in	    r16, UDR	        ; read received byte in r16
-		    cbi	    UCR, 7		        ; RXCIE=0 (disable UART interrupts)
+		    ;in	    r16, UDR	        ; read received byte in r16
+		    ;cbi	UCR, 7		        ; RXCIE=0 (disable UART interrupts)
+            lds     r16, UDR0           ; read received byte in r16
+            ldi     r17, (1<<RXEN0)     ; RXCIE=0 (disable UART interrupts)
+            sts     UCSR0B, r17         ; RXCIE=0 (disable UART interrupts)
 
 
 ; Exit UART interrupt immediately if received MIDI value => $F0
@@ -134,7 +137,7 @@ INTRXNON2_OFF2:
 		    sts	    MIDINOTE, r17		;/
 		    ldi	    r17, 0			    ;\
 		    sts	    GATE, r17		    ;/ GATE = 0
-			sbi	    PORTD, 1		    ; LED on
+			cbi	    PORTD, 1		    ; LED on
 		    rjmp	INTRX_EXIT
 
 ;turn note on:
@@ -149,7 +152,7 @@ INTRXNON2_ON:
 		    sts	    GATE, r17		    ; GATE = 1
 		    sts	    GATEEDGE, r17		; GATEEDGE = 1
 		    
-			cbi	    PORTD, 1		    ; LED off
+			sbi	    PORTD, 1		    ; LED off
 		    rjmp	INTRX_EXIT
 
 ;Bx control change:
@@ -315,6 +318,9 @@ INTRX_EXIT:
             pop	    r17
 		    pop	    r16			        ;\
 		    out	    SREG, r16		    ;/ pop SREG
+		    ;pop	r16
+		    ;sbi	UCR, 7			    ; RXCIE=1
+            ldi     r16, (1<<RXCIE0)|(1<<RXEN0)
+            sts     UCSR0B, r16         ;/ RXCIE=1, RXEN=1
 		    pop	    r16
-		    sbi	    UCR, 7			    ; RXCIE=1
 		    reti
