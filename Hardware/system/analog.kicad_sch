@@ -4,6 +4,16 @@
 	(generator_version "9.0")
 	(uuid "3e6512e9-3f09-4dd5-b012-8abd2bca5172")
 	(paper "A4")
+	(title_block
+		(title "MeeBlip triode w/ TK-421, system (TRI-SYS)")
+		(date "2026-01-24")
+		(rev "1.1")
+		(company "Sparky Bobo Designs")
+		(comment 1 "This project is based upon the MeeBlip anode synthesizer: meeblip.com")
+		(comment 2 "Designed by: J. Grahame, et. all.")
+		(comment 3 "https://creativecommons.org/licenses/by-sa/4.0/")
+		(comment 4 "Released under the Creative Commons Attribution Share-Alike 4.0 License")
+	)
 	(lib_symbols
 		(symbol "Amplifier_Operational:MCP6002-xP"
 			(pin_names
@@ -1204,7 +1214,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_BJT:BC847"
+		(symbol "Transistor_BJT:Q_NPN_CBE"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -1213,7 +1223,7 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "Q"
-				(at 5.08 1.905 0)
+				(at 5.08 1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1221,8 +1231,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "BC847"
-				(at 5.08 0 0)
+			(property "Value" "Q_NPN_CBE"
+				(at 5.08 -1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1230,28 +1240,16 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-				(at 5.08 -1.905 0)
+			(property "Footprint" ""
+				(at 5.08 2.54 0)
 				(effects
 					(font
 						(size 1.27 1.27)
-						(italic yes)
 					)
-					(justify left)
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-					(hide yes)
-				)
-			)
-			(property "Description" "0.1A Ic, 45V Vce, NPN Transistor, SOT-23"
+			(property "Datasheet" "~"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1260,7 +1258,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_keywords" "NPN Small Signal Transistor"
+			(property "Description" "NPN transistor, collector/base/emitter"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1269,7 +1267,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "ki_keywords" "BJT"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1278,7 +1276,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "BC847_0_1"
+			(symbol "Q_NPN_CBE_0_1"
 				(polyline
 					(pts
 						(xy -2.54 0) (xy 0.635 0)
@@ -1315,7 +1313,7 @@
 					)
 				)
 			)
-			(symbol "BC847_1_1"
+			(symbol "Q_NPN_CBE_1_1"
 				(polyline
 					(pts
 						(xy 0.635 0.635) (xy 2.54 2.54)
@@ -1362,7 +1360,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1380,7 +1378,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1398,7 +1396,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3038,6 +3036,12 @@
 			(uuid "f4b8e9b4-4933-430d-a7b3-b6ee9e1d9b59")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "U4")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "U4")
@@ -3105,6 +3109,12 @@
 			(uuid "53d24498-eb7d-4c0f-a900-66ba0a2fdde9")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C14.2")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C14.2")
@@ -3173,6 +3183,12 @@
 			(uuid "3944fcf7-b047-40e5-9a1a-106806e12d70")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R15.2")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R15.2")
@@ -3191,7 +3207,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "341e110f-b96a-4a00-8025-f322b6d585b6")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR0104"
 			(at 167.64 105.41 0)
 			(effects
 				(font
@@ -3239,6 +3255,12 @@
 			(uuid "3a708de8-69d1-4837-b967-1317cd85617c")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0104")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR040")
@@ -3309,6 +3331,12 @@
 			(uuid "83ba526b-0d6d-4962-80e1-44a30f5c0b58")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R7")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R7")
@@ -3327,7 +3355,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "39db93f3-8538-4c00-a8ad-1ccaac8bf077")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR0105"
 			(at 134.62 172.72 0)
 			(effects
 				(font
@@ -3375,6 +3403,12 @@
 			(uuid "cc7cbfcd-c91a-428c-85f6-740403bd9c7d")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0105")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR041")
@@ -3443,6 +3477,12 @@
 			(uuid "75b93d7b-0930-49cd-8469-806cf5150a76")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C10")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C10")
@@ -3531,6 +3571,12 @@
 			(uuid "f4b8e9b4-4933-430d-a7b3-b6ee9e1d9b58")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "U4")
+					(unit 3)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "U4")
@@ -3599,6 +3645,12 @@
 			(uuid "43356c9f-20a1-4bb4-b41d-ad162e6317e2")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C12")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C12")
@@ -3687,6 +3739,12 @@
 			(uuid "561315c6-9d5c-47af-bb4a-c5a2bbbfb457")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "U6")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "U6")
@@ -3754,6 +3812,12 @@
 			(uuid "77c27010-f3b2-40fe-ad28-b025226ad2ca")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C14.1")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C14.1")
@@ -3772,7 +3836,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5d30a159-8d8d-4352-9808-51c1428977ae")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR0106"
 			(at 134.62 195.58 0)
 			(effects
 				(font
@@ -3820,6 +3884,12 @@
 			(uuid "2dca4191-4afc-4cc2-944d-c6f9b5bc443b")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0106")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR042")
@@ -3838,7 +3908,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6359a9e4-6374-4921-b08f-7fb516b6c7a9")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR0101"
 			(at 208.28 81.28 0)
 			(effects
 				(font
@@ -3886,6 +3956,12 @@
 			(uuid "937f4f02-a92f-41cd-b0ac-65bb4c481af9")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0101")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR039")
@@ -3990,6 +4066,12 @@
 			(uuid "311c1872-6e21-4b7c-bb24-aad8ceac8abb")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "U3")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "U3")
@@ -4058,6 +4140,12 @@
 			(uuid "97d663f4-cac3-47bf-ad0a-26c8222882b6")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R10")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R10")
@@ -4126,6 +4214,12 @@
 			(uuid "a621d837-ca4c-4c1e-890e-ab9049210f59")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C13")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C13")
@@ -4196,6 +4290,12 @@
 			(uuid "c6b03665-dab9-4be4-8482-c017865a4015")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C15")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C15")
@@ -4266,6 +4366,12 @@
 			(uuid "825b22bf-47e8-4dbe-a181-0ba719cd4af4")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C21")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C21")
@@ -4334,6 +4440,12 @@
 			(uuid "742f70ca-a3d7-44d8-83b3-acca5d51e60b")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R14")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R14")
@@ -4352,7 +4464,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8913513d-b357-4a31-8eba-2c46accd2c06")
-		(property "Reference" "#PWR036"
+		(property "Reference" "#PWR0103"
 			(at 109.22 104.14 0)
 			(effects
 				(font
@@ -4400,6 +4512,12 @@
 			(uuid "a7af12ba-02b6-4a70-a0d0-1714c7b49497")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0103")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR036")
@@ -4470,6 +4588,12 @@
 			(uuid "9f7a1a33-f5f0-45a4-8042-475e732af0ac")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C19")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C19")
@@ -4488,7 +4612,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8fc726d9-ca3a-4dff-aeca-5bd52e789e3b")
-		(property "Reference" "#PWR037"
+		(property "Reference" "#PWR0107"
 			(at 134.62 147.32 0)
 			(effects
 				(font
@@ -4536,6 +4660,12 @@
 			(uuid "2e35f91e-b369-49e1-a877-7ccfc851889c")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0107")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR037")
@@ -4545,7 +4675,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:BC847")
+		(lib_id "Transistor_BJT:Q_NPN_CBE")
 		(at 132.08 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4555,7 +4685,7 @@
 		(fields_autoplaced yes)
 		(uuid "9b1652aa-b0c6-452d-8e4a-812d86e041a7")
 		(property "Reference" "Q1"
-			(at 138.43 133.3499 0)
+			(at 137.16 133.3499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4563,8 +4693,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2N222A"
-			(at 138.43 135.8899 0)
+		(property "Value" "BC170"
+			(at 137.16 135.8899 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4572,28 +4702,25 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_HandSolder"
-			(at 137.16 136.525 0)
+		(property "Footprint" "Package_TO_SOT_THT:TO-92L_HandSolder"
+			(at 137.16 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
-					(italic yes)
 				)
-				(justify left)
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
+		(property "Datasheet" "~"
 			(at 132.08 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 				(hide yes)
 			)
 		)
-		(property "Description" "0.1A Ic, 45V Vce, NPN Transistor, SOT-23"
+		(property "Description" "NPN transistor, collector/base/emitter"
 			(at 132.08 134.62 0)
 			(effects
 				(font
@@ -4612,6 +4739,12 @@
 			(uuid "7c38e2b8-59c3-422b-b996-8fdf2bdbdfb0")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "Q1")
@@ -4682,6 +4815,12 @@
 			(uuid "2172b25d-f8a1-465f-b71f-fda66ce698dd")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R8")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R8")
@@ -4750,6 +4889,12 @@
 			(uuid "d353b2c0-c1b0-433e-9229-31b65b13727e")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C11")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C11")
@@ -4768,7 +4913,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b2df41f3-82ca-4b74-8d05-eae13872a1d0")
-		(property "Reference" "#PWR038"
+		(property "Reference" "#PWR0102"
 			(at 90.17 172.72 0)
 			(effects
 				(font
@@ -4816,6 +4961,12 @@
 			(uuid "f616afd6-e6a8-4927-973b-0db828e21cea")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0102")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR038")
@@ -4884,6 +5035,12 @@
 			(uuid "10fa94c4-bb0b-4864-9453-ef472bba58d0")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R9")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R9")
@@ -4954,6 +5111,12 @@
 			(uuid "9822eae1-880f-4581-9d7e-657aa97fff4f")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C17")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C17")
@@ -5022,6 +5185,12 @@
 			(uuid "9b3e76ea-b0cd-4d81-b846-003d0ce96e4f")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C20")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C20")
@@ -5092,6 +5261,12 @@
 			(uuid "621fa1b5-de09-435a-b8c1-e190115a3e3f")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "C18")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "C18")
@@ -5162,6 +5337,12 @@
 			(uuid "75c89bf8-7945-440c-8af1-7f6004fcee68")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R16")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R16")
@@ -5181,7 +5362,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ddcdad36-a090-4041-9774-fadce4e0aa3d")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR0108"
 			(at 167.64 128.27 0)
 			(effects
 				(font
@@ -5229,6 +5410,12 @@
 			(uuid "df22ef71-35cb-462a-89ed-415cfd6317f6")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0108")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR031")
@@ -5315,6 +5502,12 @@
 			(uuid "f4b8e9b4-4933-430d-a7b3-b6ee9e1d9b5a")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "U4")
+					(unit 2)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "U4")
@@ -5383,6 +5576,12 @@
 			(uuid "94983f30-ec9d-413c-b5c3-eafcaf15b230")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R15.1")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R15.1")
@@ -5451,6 +5650,12 @@
 			(uuid "498f1efd-a0ca-43aa-8c55-ef6de1c4f03a")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "R6")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "R6")
@@ -5469,7 +5674,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fe2eb477-9542-424b-8d7e-b7fad538a576")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR0109"
 			(at 97.79 49.53 0)
 			(effects
 				(font
@@ -5517,6 +5722,12 @@
 			(uuid "d9e12a36-c480-45ab-8ad0-cc8103fbb328")
 		)
 		(instances
+			(project "analog"
+				(path "/3e6512e9-3f09-4dd5-b012-8abd2bca5172"
+					(reference "#PWR0109")
+					(unit 1)
+				)
+			)
 			(project "system"
 				(path "/56df6d96-48a0-4ace-a3c7-b08f3ffda14e/54365eae-be5d-46be-b079-dce4d9d382e7"
 					(reference "#PWR034")
@@ -5525,4 +5736,10 @@
 			)
 		)
 	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 )
