@@ -4978,7 +4978,7 @@
 		(uuid "dcdb7f0c-bed3-4a49-b174-53c7b1c79f9b")
 	)
 	(no_connect
-		(at 24.13 133.35)
+		(at 24.13 118.11)
 		(uuid "e7555e22-dffa-40f8-a2fe-87abb7ef0801")
 	)
 	(no_connect
@@ -9331,7 +9331,6 @@
 	(symbol
 		(lib_id "Connector:DIN-5")
 		(at 24.13 125.73 0)
-		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9339,7 +9338,7 @@
 		(dnp no)
 		(uuid "609b375b-aeac-4730-942c-47d95ea8cb8e")
 		(property "Reference" "J2"
-			(at 24.13 118.872 0)
+			(at 24.13 132.588 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9347,7 +9346,7 @@
 			)
 		)
 		(property "Value" "DIN-5"
-			(at 24.13 116.332 0)
+			(at 24.13 135.128 0)
 			(effects
 				(font
 					(size 1.27 1.27)

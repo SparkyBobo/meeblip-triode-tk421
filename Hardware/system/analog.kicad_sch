@@ -2484,7 +2484,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 134.62) (xy 114.3 134.62)
+			(xy 102.87 134.62) (xy 114.3 134.62)
 		)
 		(stroke
 			(width 0)
@@ -2634,7 +2634,7 @@
 	)
 	(wire
 		(pts
-			(xy 69.85 134.62) (xy 93.98 134.62)
+			(xy 69.85 134.62) (xy 95.25 134.62)
 		)
 		(stroke
 			(width 0)
@@ -3048,7 +3048,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 97.79 134.62 270)
+		(at 99.06 134.62 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3056,15 +3056,15 @@
 		(dnp no)
 		(uuid "17097c44-0295-47e0-a4c6-6c4c5ce6001f")
 		(property "Reference" "C14.2"
-			(at 93.726 136.906 90)
+			(at 94.996 136.906 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "0.1uF"
-			(at 93.98 139.446 90)
+		(property "Value" "0.001uF"
+			(at 96.266 139.446 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3072,7 +3072,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W3.0mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
-			(at 93.98 135.5852 0)
+			(at 95.25 135.5852 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3081,7 +3081,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 97.79 134.62 0)
+			(at 99.06 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3090,7 +3090,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 97.79 134.62 0)
+			(at 99.06 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3712,8 +3712,8 @@
 				)
 			)
 		)
-		(property "Value" "0.1uF"
-			(at 84.582 139.446 90)
+		(property "Value" "0.001uF"
+			(at 85.344 139.446 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4153,7 +4153,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0.1uF"
+		(property "Value" "0.001uF"
 			(at 86.36 162.5599 0)
 			(effects
 				(font
