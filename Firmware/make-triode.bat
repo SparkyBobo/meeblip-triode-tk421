@@ -1,1 +1,0 @@
-avrdude -c usbtiny -p m32 -B 3 -U flash:w:triode.hex -U lfuse:w:0xBF:m -U hfuse:w:0xD9:m 

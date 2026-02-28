@@ -16,7 +16,7 @@
 ;V1.11 2016.11.23 - Reverted filter decay envelope to use SUSTAIN switch, as in original release
 ;V1.10 2016.11.12 - Updated MIDI code to exit interrupt immediately if MIDI command is unrecognized
 ;				  - Increased front panel switch scanning rate (10X faster)
-;				  - Reduced pitchbend to ± 3 semitones
+;				  - Reduced pitchbend to ï¿½ 3 semitones
 ;				  - Altered filter decay envelope to ignore SUSTAIN switch so that filter sweeps continue when key is released
 ;				  - Removed digital pre-filtering code (previously used on OSC A&B)
 ;				  - Removed digital enveloping of OSC A & B
@@ -244,14 +244,16 @@ NO_ACCENT:
 ;			Calculate Time Delta
 ;-------------------------------------------------------------------------------------------------------------------
 ;
-		    in	    r22, TCNT1L		    ;\
-		    in	    r23, TCNT1H		    ;/ r23:r22 = TCNT1 = t
+		    ;in	    r22, TCNT1L		    ;\
+		    ;in	    r23, TCNT1H		    ;/ r23:r22 = TCNT1 = t
+            lds	    r22, TCNT1L         ;\
+            lds	    r23, TCNT1H         ;/ r23:r22 = TCNT1 = t
 		    mov	    r18, r22		    ;\
     		mov	    r19, r23		    ;/ r19:r18 = t
 		    lds	    r16, TPREV_L	    ;\
 		    lds	    r17, TPREV_H	    ;/ r17:r16 = t0
 		    sub	    r22, r16		    ;\ r23:r22 = t - t0 = dt
-		    sbc	    r23, r17		    ;/ (1 bit = 32 µs)
+		    sbc	    r23, r17		    ;/ (1 bit = 32 ï¿½s)
 		    sts	    TPREV_L, r18	    ;\
 		    sts	    TPREV_H, r19	    ;/ t0 = t
     		sts	    DELTAT_L, r22		;\
