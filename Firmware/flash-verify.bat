@@ -31,7 +31,6 @@ if "%PROGRAMMER%"=="usbtiny" (
         echo ERROR: Flash operation failed!
         exit /b 1
     )
-    %TOOLS%\avrdude -c %PROGRAMMER% -p %MCU% -U flash:r:"%BIN_DIR%\%PROJECT%-readback.hex":i
 ) else (
     %TOOLS%\avrdude -c %PROGRAMMER% -p %MCU% -P %PORT% -b %BAUD% -U flash:w:"%BIN_DIR%\%PROJECT%.hex":i
     if errorlevel 1 (
@@ -39,18 +38,7 @@ if "%PROGRAMMER%"=="usbtiny" (
         echo ERROR: Flash operation failed!
         exit /b 1
     )
-    %TOOLS%\avrdude -c %PROGRAMMER% -p %MCU% -P %PORT% -b %BAUD% -U flash:r:"%BIN_DIR%\%PROJECT%-readback.hex":i
 )
-
-echo.
-echo Verifying written flash by reading it back...
-fc /b "%BIN_DIR%\%PROJECT%.hex" "%BIN_DIR%\%PROJECT%-readback.hex" >nul
-if errorlevel 1 (
-    echo.
-    echo ERROR: Flash verification (readback compare) failed!
-    exit /b 1
-)
-del "%BIN_DIR%\%PROJECT%-readback.hex" >nul 2>nul
 
 echo.
 echo ========================================

@@ -17,7 +17,8 @@ ADC_START:
             ;out	ADMUX, r18	        ; set multiplexer
 		    ;sbi	ADCSRA, 6	        ; ADSC=1
             sts     ADMUX, r18          ; set multiplexer
-            ldi     r17, (1<<ADSC)      ; ADSC=1 (ADC Start Conversion)
+            lds     r17, ADCSRA
+            sbr     r17, 0x40           ; ADSC=1 (ADC Start Conversion)
             sts     ADCSRA, r17         ; ADSC=1
 		    ret
 
@@ -32,11 +33,11 @@ ADC_END:
 ADCE_LOOP:
             ;sbis	ADCSRA, 4 	        ;\
             lds     r16, ADCSRA
-            sbrc    r16, ADIF
+            sbrs    r16, ADIF
 		    rjmp	ADCE_LOOP	        ;/ wait for ADIF==1
 		    ;sbi	ADCSRA, 4 		    ; clear ADIF
-            sbr     r16, ADIF           ; clear ADIF
-            sts     ADCSRA, r16         ; ADSC=1
+            sbr     r16, 1 << ADIF      ; clear ADIF
+            sts     ADCSRA, r16         ; ADIF=1 (clear ADIF)
 		    ;in	    r16, ADCL	        ;\
 		    ;in	    r17, ADCH	        ;/ r17:r16 = 000000Dd:dddddddd
             lds     r16, ADCL           ;\

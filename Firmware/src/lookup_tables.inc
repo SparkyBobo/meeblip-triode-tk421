@@ -59,7 +59,15 @@ MIDICC:         		.byte $80 		; 128 bytes reserved in RAM for table
 		    jmp	IRQ_NONE	            ; INT1
 		    jmp	IRQ_NONE	            ; INT2
 
-		    jmp	IRQ_NONE	            ; TIMEr2 COMP
+			jmp	IRQ_NONE	            ; PCINT0
+			jmp	IRQ_NONE	            ; PCINT1
+			jmp	IRQ_NONE	            ; PCINT2
+			jmp	IRQ_NONE	            ; PCINT3
+
+			jmp	IRQ_NONE	            ; WDT
+
+		    jmp	IRQ_NONE	            ; TIMEr2 COMPA
+			jmp	IRQ_NONE	            ; TIMEr2 COMPB
 		    jmp	IRQ_NONE	            ; TIMEr2 OVF
 
 		    jmp	IRQ_NONE	            ; TIMEr1 CAPT
@@ -68,6 +76,7 @@ MIDICC:         		.byte $80 		; 128 bytes reserved in RAM for table
     		jmp	IRQ_NONE	            ; TIMEr1 OVF
 
 		    jmp	TIM0_CMP	            ; TIMEr0 COMPA
+			jmp	IRQ_NONE	            ; TIMEr0 COMPB
 		    jmp	IRQ_NONE	            ; TIMEr0 OVF
 
 		    jmp	IRQ_NONE	            ; SPI,STC
@@ -76,11 +85,10 @@ MIDICC:         		.byte $80 		; 128 bytes reserved in RAM for table
 		    jmp	IRQ_NONE	            ; UART,UDRE
 		    jmp	IRQ_NONE	            ; UART, TX COMPLETE
 
+		    jmp	IRQ_NONE	            ; ANALOG COMPARATOR
 		    jmp	IRQ_NONE	            ; ADC CONVERSION COMPLETE
 
 		    jmp	IRQ_NONE	            ; EEPROM READY
-
-		    jmp	IRQ_NONE	            ; ANALOG COMPARATOR
 
             jmp IRQ_NONE                ; 2-Wire Serial Interface
 
@@ -414,7 +422,7 @@ TIMETORATE:
 ; and then converted to approximate an exponential saturation curve.
 ;
 ; polynomial y = a	+ bx + cx2 + dx3
-; with coefficients…
+; with coefficientsï¿½
 ;    a  0
 ;    b  0.210841569
 ;    c  0.000177823

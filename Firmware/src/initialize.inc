@@ -221,6 +221,10 @@ RESET:
 ; enable receiver and receiver interrupt
     		;ldi	r16, (1<<RXCIE)|(1<<RXEN)   ;\
 		    ;out	UCR, r16		        ;/ RXCIE=1, RXEN=1
+			ldi     r16, 0
+			sts     UCSR0A, r16         ; normal speed UART, clear MPCM bit
+			ldi     r16, (1<<UCSZ00)|(1<<UCSZ01)
+			sts     UCSR0C, r16         ; asynchronous, no parity, 1 stop bit, 8 data bits
             ldi     r16, (1<<RXCIE0)|(1<<RXEN0)   ;\
             sts     UCSR0B, r16         ;/ RXCIE=1, RXEN=1
 
@@ -228,6 +232,8 @@ RESET:
 		    ldi	    r16, 0x86    		;\
 		    ;out	ADCSRA, r16		    ;/ ADEN=1, clk = 125 kHz
             sts     ADCSRA, r16         ;/ ADEN=1, clk = 125 kHz
+		    ldi	    r16, 0xff    		;\
+            sts     DIDR0, r16          ;/ Digital input buffers disabled, all pins
 
 ;initialize interrupts:
 		    ldi	    r16, 0x02    		;\
